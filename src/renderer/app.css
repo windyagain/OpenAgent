@@ -1,0 +1,115 @@
+/* 桌面版补充样式：标题栏、浏览器面板、Agent 控制条、报价卡片。基础样式沿用 OpenAgent 网页版 base.css。 */
+html,body,#root{height:100%}
+#root{display:flex;width:100%;height:100dvh}
+body{-webkit-user-select:none;user-select:none}
+.question,.answer,pre,article,#body p,#body small,input,textarea{-webkit-user-select:text;user-select:text}
+aside{padding-top:30px}
+.brand{height:58px;-webkit-app-region:drag}
+.brand button,header button,header select,.tabstrip button,.tabstrip .tab{-webkit-app-region:no-drag}
+header{-webkit-app-region:drag;gap:8px}
+header #title{flex:1;min-width:0}
+.collapsed header{padding-left:86px}
+.collapsed.browser-collapsed header{padding-left:86px}
+#toggleBrowser{color:#777871;font-size:13px;gap:6px;flex:none;padding:6px 10px}
+#toggleBrowser[aria-pressed=true]{background:#0000000a}
+main{min-width:360px}
+
+/* 浏览器面板 */
+.splitter{width:5px;flex:none;cursor:col-resize;background:transparent;border-left:1px solid var(--line);margin-left:-1px;z-index:2}
+.splitter:hover,.splitter.dragging{background:#df5a3522}
+.browser-pane{flex:none;display:flex;flex-direction:column;min-width:320px;background:#fbfbfa}
+.browser-collapsed .browser-pane,.browser-collapsed .splitter{display:none}
+.tabstrip{display:flex;align-items:flex-end;gap:2px;height:42px;padding:8px 8px 0;background:#efefeb;-webkit-app-region:drag;overflow-x:auto;flex:none}
+.tabstrip::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:6px;height:34px;min-width:60px;max-width:200px;flex:1 1 160px;padding:0 6px 0 10px;border-radius:9px 9px 0 0;font-size:12px;color:#5e5f59;cursor:default}
+.tab:hover{background:#e6e6e1}
+.tab.active{background:#fbfbfa;color:var(--ink)}
+.tab .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab img,.tab .dot{width:14px;height:14px;flex:none;border-radius:3px}
+.tab .dot{background:#d9d8d2}
+.tab.loading .dot{background:var(--accent);animation:pulse .7s infinite alternate}
+.tab .badge{font-size:10px;background:#7363d322;color:#5a4fb3;border-radius:4px;padding:0 4px;flex:none}
+.tab.controlled .badge{background:#df5a3522;color:#a34829}
+.tab button{padding:2px;border-radius:5px;opacity:.55}
+.tab button:hover{opacity:1}
+.tab button svg{width:13px;height:13px}
+#newTab{padding:6px;margin-bottom:3px;flex:none}
+#newTab svg,#collapseBrowser svg{width:16px;height:16px}
+.navbar{display:flex;align-items:center;gap:2px;padding:6px 8px;border-bottom:1px solid var(--line);flex:none}
+.navbar button{padding:6px;border-radius:8px}
+.navbar button svg{width:16px;height:16px}
+#address{flex:1;min-width:0;border:1px solid #e3e2dd;background:white;border-radius:9px;padding:6px 11px;font-size:13px;outline:none}
+#address:focus{border-color:#c5c5bc;box-shadow:0 0 0 3px #df5a3518}
+.lock{font-size:11px;color:#507362;padding:0 4px;white-space:nowrap}
+.lock.insecure{color:#a34829}
+.strip{font-size:12px;padding:7px 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;flex:none}
+.strip.error{background:#fbefe9;color:#a34829}
+.strip.notice{background:#f6f6f4;color:#65655d}
+#agentBar{background:#fff6ef;color:#874624}
+#agentBar.paused{background:#eef4ff;color:#284f8a}
+#agentBar.taken{background:#eef6f1;color:#166352}
+#agentBar .grow{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#agentBar button{padding:4px 10px;border:1px solid currentColor;border-radius:7px;font-size:12px}
+.viewport{flex:1;position:relative;min-height:0}
+.newtab{position:absolute;inset:0;overflow:auto;padding:12% 10% 20px;display:flex;flex-direction:column;align-items:center;gap:18px;background:#fbfbfa}
+.newtab h3{margin:0;font-weight:550;font-size:22px;letter-spacing:-.5px}
+.newtab form{width:min(520px,100%)}
+.newtab input{width:100%;border:1px solid #dfdfda;background:white;border-radius:14px;padding:12px 16px;font-size:15px;outline:none;box-shadow:0 6px 24px -12px #39352c30}
+.newtab .recent{width:min(520px,100%);display:flex;flex-direction:column;gap:2px}
+.newtab .recent button,.hist button.open{display:block;text-align:left;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:7px 10px;font-size:13px}
+.newtab .recent small,.hist small{display:block;font-size:11px;color:#9b9b92;overflow:hidden;text-overflow:ellipsis}
+.hist{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}
+.hist .open{flex:1;min-width:0}
+.toasts{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:5;pointer-events:none;max-width:70%}
+
+/* 输入区补充 */
+#attachPage{max-width:220px}
+#attachPage span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#attachPage[aria-pressed=true]{color:#166352;background:#edf6f1}
+.toolbar .spacer{flex:1}
+#stopRun{background:#f5e3dc;color:#a34829;border-radius:18px;padding:6px 12px}
+
+/* 模拟花店报价 */
+.quote{border:1px solid #e9e1d6;background:#fffaf4;border-radius:14px;padding:12px 16px;margin:6px 0 12px;font-size:14px}
+.quote b{font-size:15px}
+.quote .ops{margin-top:8px;flex-wrap:wrap}
+.quote .ops button{border:1px solid #e3d6c6;background:white}
+.quote .result{color:#507362;font-size:13px;margin-top:6px}
+#drawer[open]{display:flex;flex-direction:column}
+#body{overflow:auto;flex:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px}
+.kv span:nth-child(odd){color:var(--muted)}
+label.switch{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:14px}
+
+/* Keep navigation and chat on the left. */
+.browser-pane{order:3;max-width:calc(100% - 540px)}
+.splitter{order:2}
+#root>aside{order:0;width:164px;padding-inline:9px}
+#root>main{order:1;flex:1}
+.collapsed .browser-pane{max-width:calc(100% - 365px)}
+.agent-hidden .tabstrip{padding-left:82px}
+body:not(.browser-collapsed) .brand{height:48px}
+body:not(.browser-collapsed):not(.collapsed) header{padding-inline:10px}
+body:not(.browser-collapsed) aside{padding-top:32px}
+#toggleAgent{color:var(--accent);white-space:nowrap;font-weight:600}
+.agent-hidden #root>main,.agent-hidden #root>aside,.agent-hidden .splitter{display:none}
+.agent-hidden .browser-pane{max-width:none;width:100%!important}
+#ideas,.toolbar{flex-wrap:wrap}
+@media(prefers-color-scheme:dark){
+  body{--ink:#e9e8e2;--muted:#aaa9a1;--soft:#343530;--line:#474841;color:var(--ink);background:#242521;color-scheme:dark}
+  main,#drawer,.compose,#address,.newtab input,select{background:#272824;color:var(--ink)}
+  aside,.browser-pane,.newtab,.tab.active,.question,#ideas button{background:#30312c;color:var(--ink)}
+  .tabstrip{background:#20211e}.tab{color:#cccac1}.tab.active{color:white}
+  .navbar button,.toolbar button,header button,aside button,.newtab h3,textarea{color:var(--ink)}
+}
+
+.newtab h3{display:flex;align-items:center;gap:8px}
+.newtab h3 svg{width:22px;height:22px;color:var(--accent)}
+.course-shortcuts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.course-shortcuts button{border:1px solid var(--line);border-radius:10px;padding:7px 11px;display:flex;gap:7px;align-items:center;color:var(--muted);font-size:12px}
+.course-shortcuts svg{width:15px;height:15px;color:var(--accent)}
+#controlPage[aria-pressed=true]{color:#166352;background:#edf6f1}
+
+.checkpoint{display:flex;align-items:center;gap:10px;font-size:12px;margin:8px 0;color:var(--muted)}
+.checkpoint span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.checkpoint button{color:var(--accent);padding:6px 10px;background:var(--soft);border-radius:8px}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>OpenAgent · 课程实验室</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<aside>
+  <div class="brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><path d="M12 8.2v7.6M8.7 10.1l6.6 3.8M15.3 10.1l-6.6 3.8"/></svg>课程实验室</div>
+  <div class="label">17 集能力实验 <i class="dot"></i> 重点补充</div>
+  <nav id="nav" aria-label="课程实验"></nav>
+  <div id="privacy">离线运行 · 不调用模型 · 只读取你选择的文件</div>
+</aside>
+<main>
+  <header><button id="menu" type="button" aria-label="展开目录">☰</button><span id="title"></span><span class="offline">教学实验，非真实 Agent 运行</span></header>
+  <div id="labs"></div>
+</main>
+<script src="coverage-data.js"></script>
+<script src="lab.js"></script>
+</body>
+</html>

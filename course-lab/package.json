@@ -1,0 +1,11 @@
+{
+  "name": "openagent-course-lab",
+  "private": true,
+  "description": "OpenAgent 17 集课程的离线交互实验室",
+  "scripts": {
+    "test": "node test/run.mjs",
+    "test:engine": "node --test test/engine.test.js",
+    "test:ui": "node --test test/ui.test.js"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAgent</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+<body><div id="scrim"></div><aside>
+<div class="brand"><i data-icon="logo"></i>OpenAgent<button id="closeSide" title="收起侧栏" data-icon="panel"></button></div>
+<button id="new"><i data-icon="plus"></i>新对话<kbd>⌘ K</kbd></button>
+<button id="search"><i data-icon="search"></i>搜索对话</button>
+<button id="memBtn"><i data-icon="layers"></i>记忆</button>
+<div class="label">最近对话</div><div id="sessions"></div>
+<div id="profile"><div class="avatar">林</div><select id="who" aria-label="本地身份"><option>小林</option><option>小周</option></select><button id="settings" title="设置" data-icon="gear"></button></div></aside>
+<main><header><button id="side" data-icon="panel" title="展开侧栏"></button><span id="title"></span><button id="capabilities">工具与文件</button><button id="topMem" title="查看和管理记忆"><i data-icon="layers"></i>记忆<span id="count"></span></button></header>
+<div id="scroll"><div id="log"></div></div>
+<div id="home">
+<div id="hero"><div class="mark" data-icon="logo"></div><h1>今天，想做点什么？</h1></div>
+<div class="compose"><textarea rows="2" id="text" aria-label="发送消息" placeholder="给 OpenAgent 发消息…"></textarea>
+<div class="toolbar"><select id="mode" aria-label="工具权限"><option value="confirm">操作前确认</option><option value="readonly">本地只读</option><option value="auto">自动执行</option></select><span class="model"><i data-icon="model"></i>Qwen Plus</span><button id="toggle" aria-pressed="true"><i data-icon="layers"></i><span>记忆已开</span></button><button id="send" title="发送" data-icon="up" disabled></button></div>
+</div><div id="info" role="status"></div>
+<div id="ideas"><button><i data-icon="compass"></i>规划旅行</button><button><i data-icon="write"></i>帮我写作</button><button><i data-icon="bulb"></i>解释概念</button></div>
+</div>
+<div id="privacy">消息会发送至百炼 · 记忆保存在本机</div></main>
+<dialog id="drawer"><div class="heading"><h2></h2><button title="关闭" id="dismiss" data-icon="x"></button></div><div id="body"></div></dialog>
+<script src="marked.min.js"></script><script src="purify.min.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,89 @@
+{
+  "name": "openagent-desktop",
+  "productName": "OpenAgent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenAgent macOS 桌面版：Electron + React + TypeScript + Vite",
+  "main": "dist/main/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "npm run build && electron .",
+    "dev": "node scripts/dev.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:unit": "vitest run",
+    "test:e2e": "npm run build && playwright test",
+    "test": "npm run typecheck && npm run test:unit && npm run test:e2e",
+    "pack": "npm run build && electron-builder --mac --dir --publish never",
+    "dist": "npm run build && electron-builder --mac dmg --publish never"
+  },
+  "build": {
+    "appId": "dev.openagent.desktop",
+    "productName": "OpenAgent",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/skills",
+        "to": "skills"
+      },
+      {
+        "from": "resources/course-core",
+        "to": "course-core",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**"
+        ]
+      },
+      {
+        "from": "course-lab",
+        "to": "course-lab",
+        "filter": [
+          "**/*.js",
+          "**/*.css",
+          "**/*.html",
+          "!**/node_modules/**",
+          "!tests/**"
+        ]
+      },
+      {
+        "from": "resources/course-mcp",
+        "to": "course-mcp"
+      }
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dir"
+      ],
+      "identity": null,
+      "hardenedRuntime": false
+    },
+    "electronDist": "node_modules/electron/dist"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "dompurify": "^3.5.2",
+    "electron": "45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "htmlparser2": "^12.0.0",
+    "marked": "^18.4.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
